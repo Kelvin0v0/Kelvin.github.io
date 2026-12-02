@@ -4,45 +4,74 @@ import AppHeader from './components/AppHeader'
 import MediaPro2 from './images/MediaPro.png'
 import fyp from './images/fyp.png'
 import icon from './images/icon.jpeg'
+import miniChashitsu from './images/mini-chashitsu.png'
 import upcomingImage from './images/upcoming.svg'
 
 const workExperiences = [
   {
-    company: 'Metricell Limited',
+    company: 'Metricell Limited (UK)',
     role: 'Junior Software Developer',
     period: '02/2025 - Present',
     highlights: [
-      'Developed new features for MCMC web application using C# (.NET Framework/.NET Core) and React with TypeScript.',
-      'Applied Domain-Driven Design to align services with core business domains.',
-      'Optimized SQL Server queries to improve geolocation search and filtering performance.',
+      'Build and support four production telecom analytics applications. Work with the project manager and international stakeholders to define requirements, diagnose production issues, and deliver tested releases.',
+      'Created and improved 20+ SQL Server stored procedures for data processing, reporting, and application features.',
+      'Standardised deployments and health checks with GitLab CI/CD, replacing manual release steps.',
+      'Survey Analyser — Building an AI-assisted SmartTool V4 feature with .NET 10 and MCP to generate survey summaries and charts. The target is to cut time spent finding and plotting data by up to 80%.',
+      'ANI Live Feed — Delivered an on-air reporting system in six weeks, giving engineers updated field-test results for download, upload, ping, and signal metrics.',
+      'SmartBoard — Moved from hourly or daily data updates to 15-minute refreshes. Added expandable widgets and corrected display values.',
+      'SmartNetwork — Built 10+ Survey and Aptus visualisation layers for datasets exceeding 100 million records, with legend controls for filtering categories and statuses.',
     ],
-    technologies: 'C#, .NET Framework, .NET Core, React, TypeScript, SQL Server, GitLab, Jira',
+    technologies: 'C#, .NET, React, TypeScript, SQL Server, ClickHouse, domain-driven design, GitLab CI/CD, MCP',
   },
   {
     company: 'The Hongkong Electric Co. Ltd.',
     role: 'Solutions Analyst',
     period: '06/2021 - 08/2024',
     highlights: [
-      'Designed and developed RESTful APIs for corporate mobile applications, including payment integration.',
-      'Enhanced Account-On-Line website workflows and user experience.',
-      'Revamped corporate website services with focus on scalability and cross-browser compatibility.',
+      'Designed and maintained REST APIs and full-stack features for enterprise web and mobile applications.',
+      'Integrated WeChat Pay and Alipay into a shared backend payment service for Account-On-Line and the Corporate Mobile Application.',
+      'Improved customer workflows, APIs, mobile features, and website performance. Coordinated testing and releases with business teams and vendors.',
     ],
-    technologies: 'JavaScript, TypeScript, React, AngularJS, C#, .NET, SQL Server, Azure DevOps, WCF, Sitecore',
+    technologies: 'C#, .NET, React, SQL Server',
   },
   {
     company: 'The Hongkong Electric Co. Ltd.',
     role: 'Placement Trainee',
     period: '09/2019 - 05/2020',
     highlights: [
-      'Designed field-worker mobile app features for meter replacement and collection workflows.',
-      'Developed OCR data transfer scripts that reduced manual processing time by 30%.',
-      'Collaborated on usability improvements and field reliability for React Native app.',
+      'Built a React Native app and OCR automation for teams replacing conventional meters with smart meters. This reduced paperwork and manual data entry, and made records available to other departments sooner.',
     ],
-    technologies: 'React Native, SQL Server',
+    technologies: 'React Native, OCR',
   },
 ]
 
-const projects = [
+const skillGroups = [
+  { title: 'Languages', skills: ['C#', 'TypeScript', 'JavaScript', 'SQL'] },
+  { title: 'Web and mobile', skills: ['.NET', 'React', 'Redux', 'REST APIs', 'Domain-driven design', 'React Native', 'AngularJS'] },
+  { title: 'Data and delivery', skills: ['ClickHouse', 'SQL Server', 'GitLab', 'Azure DevOps', 'CI/CD', 'TDD'] },
+  { title: 'AI-assisted engineering', skills: ['MCP', 'Codex'] },
+  { title: 'Tools', skills: ['Jira', 'Visual Studio', 'VS Code'] },
+]
+
+type Project = {
+  title: string
+  brief: string
+  detail: string
+  coverImage: string
+  images: string[]
+  link?: { href: string; label: string }
+}
+
+const projects: Project[] = [
+  {
+    title: 'Mini Chashitsu',
+    brief: 'Japanese tea room prototype for Windows and Android.',
+    detail:
+      'Prepare and whisk matcha at your own pace, learn about tea ceremony tools, and relax in a tea room with watercolour visuals, ambient sound, and seasonal scenery.',
+    coverImage: miniChashitsu,
+    images: [],
+    link: { href: 'https://kelvin0v0.itch.io/mini-chashitsu', label: 'View on itch.io' },
+  },
   {
     title: 'Media Processor',
     brief: 'An application for handling images and videos.',
@@ -55,9 +84,9 @@ const projects = [
     title: 'VibPay',
     brief: 'Mobile Peer-to-Peer Payment System based on Vibration.',
     detail:
-      'The built-in vibrator and accelerometer on the phone are used to send and receive the information. The communication ensures the payment is conducted at a close distance. \n',
-    link: "https://ieeexplore.ieee.org/document/9589526",
+      'The built-in vibrator and accelerometer on the phone are used to send and receive the information. The communication ensures the payment is conducted at a close distance.',
     coverImage: fyp,
+    link: { href: 'https://ieeexplore.ieee.org/document/9589526', label: 'Read the IEEE paper' },
     images: [],
   },
   {
@@ -128,18 +157,13 @@ export default function App() {
       >
         <div className="hero-content text-center">
           <div className="max-w-2xl space-y-6">
-          
             <h1 className="text-5xl font-black leading-tight md:text-7xl">
               Hello, I&apos;m Kelvin.
               <br />
               Software Engineer
-              <br />
-              React + .NET + SQL
             </h1>
             <p className="text-lg opacity-80">
-             4 years of experience in frontend development with React, TypeScript, and modern UI frameworks.
-             Backend experience with .Net and SQL.
-             Lets's start our journey together!
+              I build production web, mobile, and data-driven applications with .NET, React, and TypeScript.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <button className="btn btn-primary btn-lg min-w-40" onClick={() => setStarted(true)}>
@@ -170,58 +194,32 @@ export default function App() {
             <article className="card bg-base-200 shadow-md">
               <div className="avatar m-6">
                 <div className="w-32 rounded-full">
-                  <img src={icon} />
+                  <img src={icon} alt="Kelvin Lau" />
                 </div>
               </div>
               <div className="card-body">
                 <h2 className="card-title text-3xl">About Me</h2>
                 <p>
-                 Dynamic and results-driven Software Engineer with over 4 years
-                  of experience in full-stack development for scalable web and
-                  mobile applications. Proficient in .NET, SQL, and React with
-                  expertise in API development, debugging, performance
-                  optimization, and agile delivery.
+                  I have 5+ years of software engineering experience across telecom monitoring and customer-facing platforms.
+                  My work spans full-stack development, data platforms, CI/CD, and AI-assisted engineering.
                 </p>
+                <p>Eligible to work in the UK without visa sponsorship.</p>
               </div>
             </article>
             <article className="card bg-base-200 shadow-md">
               <div className="card-body gap-4">
                 <h2 className="card-title text-3xl">Skills</h2>
 
-                <div>
-                  <h3 className="mb-2 font-semibold">Languages</h3>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="badge badge-primary">C#</span>
-                    <span className="badge badge-secondary">TypeScript</span>
-                    <span className="badge badge-accent">JavaScript</span>
-                    <span className="badge badge-info">HTML5/CSS3</span>
-                    <span className="badge badge-success">SQL</span>
-                    <span className="badge badge-warning">Python</span>
+                {skillGroups.map(({ title, skills }) => (
+                  <div key={title}>
+                    <h3 className="mb-2 font-semibold">{title}</h3>
+                    <ul className="flex flex-wrap gap-2">
+                      {skills.map((skill) => (
+                        <li key={skill} className="badge badge-outline">{skill}</li>
+                      ))}
+                    </ul>
                   </div>
-                </div>
-
-                <div>
-                  <h3 className="mb-2 font-semibold">Frameworks/Libraries</h3>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="badge badge-primary">.NET/.NET Core</span>
-                    <span className="badge badge-secondary">React</span>
-                    <span className="badge badge-accent">React Native</span>
-                    <span className="badge badge-info">Redux</span>
-                    <span className="badge badge-success">AngularJS</span>
-                    <span className="badge badge-warning">Laravel</span>
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="mb-2 font-semibold">Tools</h3>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="badge badge-primary">Git/GitHub/GitLab</span>
-                    <span className="badge badge-secondary">Azure DevOps</span>
-                    <span className="badge badge-accent">Jira</span>
-                    <span className="badge badge-info">SQL Server</span>
-                    <span className="badge badge-success">Visual Studio</span>
-                  </div>
-                </div>
+                ))}
               </div>
             </article>
           </section>
@@ -340,7 +338,16 @@ export default function App() {
                           <p className="mt-1 text-sm opacity-80">{project.brief}</p>
                           <div className="mt-3 space-y-3">
                             <p className="text-sm">{project.detail}</p>
-                            <a className='text-sm underline underline-offset-2 hover:text-blue-5' href={project.link} target="_blank">{project.link}</a>
+                            {project.link && (
+                              <a
+                                className="btn btn-primary btn-sm"
+                                href={project.link.href}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {project.link.label}
+                              </a>
+                            )}
                             <div className="grid gap-3 sm:grid-cols-2">
                               {project.images.map((image, imageIndex) => (
                                 <img
@@ -359,7 +366,18 @@ export default function App() {
                 )
               })}
             </div>
-            
+          </section>
+
+          <section id="education" className="scroll-mt-24">
+            <h2 className="mb-6 text-3xl font-bold">Education</h2>
+            <article className="card bg-base-200 shadow-md">
+              <div className="card-body">
+                <h3 className="card-title">City University of Hong Kong</h3>
+                <p>Bachelor of Computer Science, Second Class Honours (Upper Division), July 2021</p>
+                <p>Final-year project published by IEEE: Mobile Proximity Channel Using Vibration.</p>
+                <p>Cantonese (native), Mandarin (fluent), and English (fluent).</p>
+              </div>
+            </article>
           </section>
 
           <section id="contact" className="scroll-mt-24 card bg-primary text-primary-content shadow-md">
